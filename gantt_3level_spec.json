@@ -1,0 +1,1383 @@
+{
+  "$schema": "https://vega.github.io/schema/vega/v5.json",
+  "autosize": {
+    "type": "none",
+    "resize": true
+  },
+  "width": 1160,
+  "height": {
+    "signal": "max(length(data('visibleRows')) * rowHeight, rowHeight)"
+  },
+  "padding": {
+    "left": 5,
+    "right": 15,
+    "top": 34,
+    "bottom": 8
+  },
+  "background": "white",
+  "signals": [
+    {
+      "name": "rowHeight",
+      "value": 32
+    },
+    {
+      "name": "gridWidth",
+      "value": 470
+    },
+    {
+      "name": "oneDay",
+      "value": 86400000
+    },
+    {
+      "name": "today",
+      "init": "+datetime(year(now()),month(now()),date(now()))"
+    },
+    {
+      "name": "toggleClick",
+      "value": null,
+      "on": [
+        {
+          "events": "@disc:click, @rowLabel:click",
+          "update": "{level: datum.level, lob: datum.lob, progKey: datum.progKey}",
+          "force": true
+        }
+      ]
+    },
+    {
+      "name": "xDom",
+      "init": "[data('xExt')[0].s - oneDay*7, data('xExt')[0].e + oneDay*7]"
+    },
+    {
+      "name": "yOffset",
+      "value": 0,
+      "description": "vertical pan seam; future drag-pan adds on-handlers here"
+    }
+  ],
+  "data": [
+    {
+      "name": "source",
+      "values": [
+        {
+          "lob": "Branch Banking/BBDE",
+          "program": "pRCSA",
+          "control": "Risk identification",
+          "start": "01/11/2025",
+          "end": "31/01/2026",
+          "completion": 100,
+          "status": "Medium",
+          "id": "BBDE-pRCSA-01",
+          "dependsOn": ""
+        },
+        {
+          "lob": "Branch Banking/BBDE",
+          "program": "pRCSA",
+          "control": "Control assessment",
+          "start": "01/02/2026",
+          "end": "30/04/2026",
+          "completion": 35,
+          "status": "High",
+          "id": "BBDE-pRCSA-02",
+          "dependsOn": "BBDE-pRCSA-01"
+        },
+        {
+          "lob": "Branch Banking/BBDE",
+          "program": "pRCSA",
+          "control": "Reporting & sign-off",
+          "start": "01/08/2026",
+          "end": "31/10/2026",
+          "completion": 0,
+          "status": "Low",
+          "id": "BBDE-pRCSA-03",
+          "dependsOn": "BBDE-pRCSA-02"
+        },
+        {
+          "lob": "Branch Banking/BBDE",
+          "program": "ICFR",
+          "control": "Scoping",
+          "start": "01/02/2026",
+          "end": "28/02/2026",
+          "completion": 100,
+          "status": "Medium",
+          "id": "BBDE-ICFR-01",
+          "dependsOn": ""
+        },
+        {
+          "lob": "Branch Banking/BBDE",
+          "program": "ICFR",
+          "control": "Walkthroughs",
+          "start": "01/03/2026",
+          "end": "31/03/2026",
+          "completion": 70,
+          "status": "High",
+          "id": "BBDE-ICFR-02",
+          "dependsOn": "BBDE-ICFR-01"
+        },
+        {
+          "lob": "Branch Banking/BBDE",
+          "program": "ICFR",
+          "control": "Testing",
+          "start": "01/04/2026",
+          "end": "30/04/2026",
+          "completion": 10,
+          "status": "Very High",
+          "id": "BBDE-ICFR-03",
+          "dependsOn": "BBDE-ICFR-02"
+        },
+        {
+          "lob": "Branch Banking/BBDE",
+          "program": "RCM",
+          "control": "Design review",
+          "start": "01/04/2026",
+          "end": "31/05/2026",
+          "completion": 0,
+          "status": "Medium",
+          "id": "BBDE-RCM-01",
+          "dependsOn": ""
+        },
+        {
+          "lob": "Branch Banking/BBDE",
+          "program": "RCM",
+          "control": "Remediation",
+          "start": "01/06/2026",
+          "end": "30/06/2026",
+          "completion": 0,
+          "status": "Low",
+          "id": "BBDE-RCM-02",
+          "dependsOn": ""
+        },
+        {
+          "lob": "Branch Banking/BBDE",
+          "program": "AML",
+          "control": "KYC refresh",
+          "start": "01/05/2026",
+          "end": "31/08/2026",
+          "completion": 0,
+          "status": "High",
+          "id": "BBDE-AML-01",
+          "dependsOn": ""
+        },
+        {
+          "lob": "Branch Banking/BBDE",
+          "program": "AML",
+          "control": "Transaction monitoring",
+          "start": "01/09/2026",
+          "end": "31/10/2026",
+          "completion": 0,
+          "status": "Very High",
+          "id": "BBDE-AML-02",
+          "dependsOn": ""
+        },
+        {
+          "lob": "CCC",
+          "program": "pRCSA",
+          "control": "Risk identification",
+          "start": "01/11/2025",
+          "end": "31/01/2026",
+          "completion": 100,
+          "status": "Medium",
+          "id": "CCC-pRCSA-01",
+          "dependsOn": ""
+        },
+        {
+          "lob": "CCC",
+          "program": "pRCSA",
+          "control": "Reporting & sign-off",
+          "start": "01/02/2026",
+          "end": "31/10/2026",
+          "completion": 30,
+          "status": "Low",
+          "id": "CCC-pRCSA-02",
+          "dependsOn": ""
+        },
+        {
+          "lob": "CCC",
+          "program": "AML",
+          "control": "Customer screening",
+          "start": "01/05/2026",
+          "end": "31/10/2026",
+          "completion": 0,
+          "status": "High",
+          "id": "CCC-AML-01",
+          "dependsOn": ""
+        },
+        {
+          "lob": "CCC",
+          "program": "AML",
+          "control": "SAR filing process",
+          "start": "01/06/2026",
+          "end": "30/09/2026",
+          "completion": 0,
+          "status": "Medium",
+          "id": "CCC-AML-02",
+          "dependsOn": ""
+        },
+        {
+          "lob": "Operations",
+          "program": "RCM",
+          "control": "Process mapping",
+          "start": "01/12/2025",
+          "end": "28/02/2026",
+          "completion": 100,
+          "status": "Medium",
+          "id": "OPS-RCM-01",
+          "dependsOn": ""
+        },
+        {
+          "lob": "Operations",
+          "program": "RCM",
+          "control": "Control testing",
+          "start": "01/03/2026",
+          "end": "31/05/2026",
+          "completion": 45,
+          "status": "High",
+          "id": "OPS-RCM-02",
+          "dependsOn": ""
+        },
+        {
+          "lob": "Operations",
+          "program": "ICFR",
+          "control": "Evidence collection",
+          "start": "01/04/2026",
+          "end": "31/07/2026",
+          "completion": 20,
+          "status": "Medium",
+          "id": "OPS-ICFR-01",
+          "dependsOn": ""
+        }
+      ],
+      "format": {
+        "parse": {
+          "start": "date:'%d/%m/%Y'",
+          "end": "date:'%d/%m/%Y'"
+        }
+      }
+    },
+    {
+      "name": "base",
+      "source": "source",
+      "transform": [
+        {
+          "type": "formula",
+          "as": "startN",
+          "expr": "+datum.start"
+        },
+        {
+          "type": "formula",
+          "as": "endN",
+          "expr": "+datum.end"
+        },
+        {
+          "type": "formula",
+          "as": "sev",
+          "expr": "datum.completion>=100 ? 0 : (today > datum.endN ? 3 : (today >= datum.startN ? 2 : 1))"
+        }
+      ]
+    },
+    {
+      "name": "controls",
+      "source": "base",
+      "transform": [
+        {
+          "type": "formula",
+          "as": "level",
+          "expr": "2"
+        },
+        {
+          "type": "formula",
+          "as": "progKey",
+          "expr": "datum.lob + '||' + datum.program"
+        },
+        {
+          "type": "formula",
+          "as": "label",
+          "expr": "datum.control"
+        },
+        {
+          "type": "formula",
+          "as": "bStart",
+          "expr": "datum.startN"
+        },
+        {
+          "type": "formula",
+          "as": "bEnd",
+          "expr": "datum.endN + oneDay"
+        },
+        {
+          "type": "formula",
+          "as": "comp",
+          "expr": "datum.completion"
+        },
+        {
+          "type": "formula",
+          "as": "statusCode",
+          "expr": "datum.comp>=100 ? 'C' : (today > datum.endN ? 'I' : (today >= datum.bStart ? 'P' : 'U'))"
+        },
+        {
+          "type": "window",
+          "sort": {
+            "field": "bStart",
+            "order": "ascending"
+          },
+          "groupby": [
+            "lob",
+            "program"
+          ],
+          "ops": [
+            "row_number"
+          ],
+          "as": [
+            "ctrlRank"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "programs",
+      "source": "base",
+      "transform": [
+        {
+          "type": "aggregate",
+          "groupby": [
+            "lob",
+            "program"
+          ],
+          "fields": [
+            "startN",
+            "endN",
+            "completion",
+            "sev"
+          ],
+          "ops": [
+            "min",
+            "max",
+            "mean",
+            "max"
+          ],
+          "as": [
+            "bStart",
+            "bEndRaw",
+            "comp",
+            "sevMax"
+          ]
+        },
+        {
+          "type": "formula",
+          "as": "level",
+          "expr": "1"
+        },
+        {
+          "type": "formula",
+          "as": "statusCode",
+          "expr": "datum.sevMax==3 ? 'I' : datum.sevMax==2 ? 'P' : datum.sevMax==1 ? 'U' : 'C'"
+        },
+        {
+          "type": "formula",
+          "as": "progKey",
+          "expr": "datum.lob + '||' + datum.program"
+        },
+        {
+          "type": "formula",
+          "as": "label",
+          "expr": "datum.program"
+        },
+        {
+          "type": "formula",
+          "as": "control",
+          "expr": "null"
+        },
+        {
+          "type": "formula",
+          "as": "status",
+          "expr": "''"
+        },
+        {
+          "type": "formula",
+          "as": "comp",
+          "expr": "round(datum.comp)"
+        },
+        {
+          "type": "formula",
+          "as": "bEnd",
+          "expr": "datum.bEndRaw + oneDay"
+        },
+        {
+          "type": "window",
+          "sort": {
+            "field": "bStart",
+            "order": "ascending"
+          },
+          "groupby": [
+            "lob"
+          ],
+          "ops": [
+            "row_number"
+          ],
+          "as": [
+            "progRank"
+          ]
+        },
+        {
+          "type": "formula",
+          "as": "id",
+          "expr": "'P::' + datum.progKey"
+        },
+        {
+          "type": "formula",
+          "as": "dependsOn",
+          "expr": "''"
+        }
+      ]
+    },
+    {
+      "name": "lobs",
+      "source": "base",
+      "transform": [
+        {
+          "type": "aggregate",
+          "groupby": [
+            "lob"
+          ],
+          "fields": [
+            "startN",
+            "endN",
+            "completion",
+            "sev"
+          ],
+          "ops": [
+            "min",
+            "max",
+            "mean",
+            "max"
+          ],
+          "as": [
+            "bStart",
+            "bEndRaw",
+            "comp",
+            "sevMax"
+          ]
+        },
+        {
+          "type": "formula",
+          "as": "level",
+          "expr": "0"
+        },
+        {
+          "type": "formula",
+          "as": "statusCode",
+          "expr": "datum.sevMax==3 ? 'I' : datum.sevMax==2 ? 'P' : datum.sevMax==1 ? 'U' : 'C'"
+        },
+        {
+          "type": "formula",
+          "as": "program",
+          "expr": "null"
+        },
+        {
+          "type": "formula",
+          "as": "control",
+          "expr": "null"
+        },
+        {
+          "type": "formula",
+          "as": "progKey",
+          "expr": "''"
+        },
+        {
+          "type": "formula",
+          "as": "label",
+          "expr": "datum.lob"
+        },
+        {
+          "type": "formula",
+          "as": "status",
+          "expr": "''"
+        },
+        {
+          "type": "formula",
+          "as": "comp",
+          "expr": "round(datum.comp)"
+        },
+        {
+          "type": "formula",
+          "as": "bEnd",
+          "expr": "datum.bEndRaw + oneDay"
+        },
+        {
+          "type": "window",
+          "sort": {
+            "field": "bStart",
+            "order": "ascending"
+          },
+          "ops": [
+            "row_number"
+          ],
+          "as": [
+            "lobRank"
+          ]
+        },
+        {
+          "type": "formula",
+          "as": "id",
+          "expr": "'L::' + datum.lob"
+        },
+        {
+          "type": "formula",
+          "as": "dependsOn",
+          "expr": "''"
+        }
+      ]
+    },
+    {
+      "name": "allRows",
+      "source": [
+        "lobs",
+        "programs",
+        "controls"
+      ],
+      "transform": [
+        {
+          "type": "lookup",
+          "from": "lobs",
+          "key": "lob",
+          "fields": [
+            "lob"
+          ],
+          "values": [
+            "lobRank"
+          ],
+          "as": [
+            "lobRank"
+          ]
+        },
+        {
+          "type": "lookup",
+          "from": "programs",
+          "key": "progKey",
+          "fields": [
+            "progKey"
+          ],
+          "values": [
+            "progRank"
+          ],
+          "as": [
+            "progRankLk"
+          ]
+        },
+        {
+          "type": "formula",
+          "as": "progRankF",
+          "expr": "datum.level==0 ? 0 : (datum.level==1 ? datum.progRank : datum.progRankLk)"
+        },
+        {
+          "type": "formula",
+          "as": "ctrlRankF",
+          "expr": "datum.level==2 ? datum.ctrlRank : 0"
+        },
+        {
+          "type": "formula",
+          "as": "sortNum",
+          "expr": "datum.lobRank*1000000 + datum.progRankF*1000 + datum.ctrlRankF"
+        }
+      ]
+    },
+    {
+      "name": "xExt",
+      "source": "allRows",
+      "transform": [
+        {
+          "type": "aggregate",
+          "fields": [
+            "bStart",
+            "bEnd"
+          ],
+          "ops": [
+            "min",
+            "max"
+          ],
+          "as": [
+            "s",
+            "e"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "collapsedLobs",
+      "on": [
+        {
+          "trigger": "toggleClick && toggleClick.level==0",
+          "toggle": "{lob: toggleClick.lob}"
+        }
+      ]
+    },
+    {
+      "name": "collapsedPrograms",
+      "on": [
+        {
+          "trigger": "toggleClick && toggleClick.level==1",
+          "toggle": "{progKey: toggleClick.progKey}"
+        }
+      ]
+    },
+    {
+      "name": "visibleRows",
+      "source": "allRows",
+      "transform": [
+        {
+          "type": "filter",
+          "expr": "datum.level==0 || (datum.level==1 && !indata('collapsedLobs','lob',datum.lob)) || (datum.level==2 && !indata('collapsedLobs','lob',datum.lob) && !indata('collapsedPrograms','progKey',datum.progKey))"
+        },
+        {
+          "type": "window",
+          "sort": {
+            "field": "sortNum",
+            "order": "ascending"
+          },
+          "ops": [
+            "row_number"
+          ],
+          "as": [
+            "yIndex"
+          ]
+        },
+        {
+          "type": "formula",
+          "as": "progEnd",
+          "expr": "datum.bStart + (datum.bEnd - datum.bStart) * datum.comp / 100"
+        },
+        {
+          "type": "formula",
+          "as": "hasChildren",
+          "expr": "datum.level < 2"
+        },
+        {
+          "type": "formula",
+          "as": "collapsed",
+          "expr": "datum.level==0 ? indata('collapsedLobs','lob',datum.lob) : (datum.level==1 ? indata('collapsedPrograms','progKey',datum.progKey) : false)"
+        },
+        {
+          "type": "formula",
+          "as": "labelEnd",
+          "expr": "datum.bEnd - oneDay"
+        },
+        {
+          "type": "formula",
+          "as": "days",
+          "expr": "round((datum.labelEnd - datum.bStart)/oneDay) + 1"
+        }
+      ]
+    },
+    {
+      "name": "dependencyEdges",
+      "description": "Parsed predecessor->control edges. Locks the dependency data contract; not rendered yet. A future arrow mark looks up fromId/toId positions from visibleRows.",
+      "source": "controls",
+      "transform": [
+        {"type": "filter", "expr": "datum.dependsOn != null && datum.dependsOn != ''"},
+        {"type": "formula", "as": "fromList", "expr": "split(datum.dependsOn, ',')"},
+        {"type": "flatten", "fields": ["fromList"], "as": ["fromIdRaw"]},
+        {"type": "formula", "as": "fromId", "expr": "trim(datum.fromIdRaw)"},
+        {"type": "project", "fields": ["fromId", "id", "lob", "program", "progKey", "bStart", "bEnd"], "as": ["fromId", "toId", "lob", "program", "progKey", "toStart", "toEnd"]}
+      ]
+    },
+    {
+      "name": "gridHeaders",
+      "values": [
+        {
+          "t": "Line of Business / Program / Control",
+          "x": 14,
+          "al": "left"
+        },
+        {
+          "t": "Start",
+          "x": 210,
+          "al": "left"
+        },
+        {
+          "t": "End",
+          "x": 264,
+          "al": "left"
+        },
+        {
+          "t": "Days",
+          "x": 326,
+          "al": "right"
+        },
+        {
+          "t": "Status",
+          "x": 352,
+          "al": "center"
+        },
+        {
+          "t": "Progress",
+          "x": 376,
+          "al": "left"
+        }
+      ]
+    }
+  ],
+  "scales": [
+    {
+      "name": "x",
+      "type": "time",
+      "domain": {
+        "signal": "xDom"
+      },
+      "range": [
+        {
+          "signal": "gridWidth"
+        },
+        {
+          "signal": "width"
+        }
+      ]
+    },
+    {
+      "name": "y",
+      "type": "band",
+      "domain": {
+        "data": "visibleRows",
+        "field": "yIndex",
+        "sort": true
+      },
+      "range": [
+        {
+          "signal": "yOffset"
+        },
+        {
+          "signal": "yOffset + height"
+        }
+      ],
+      "paddingInner": 0.28,
+      "paddingOuter": 0.12
+    },
+    {
+      "name": "lobColor",
+      "type": "ordinal",
+      "domain": {
+        "data": "lobs",
+        "field": "lob",
+        "sort": true
+      },
+      "range": {
+        "scheme": "tableau10"
+      }
+    }
+  ],
+  "axes": [
+    {
+      "orient": "top",
+      "scale": "x",
+      "format": "%b %y",
+      "tickCount": "month",
+      "grid": true,
+      "gridColor": "#eef1f5",
+      "domain": false,
+      "ticks": false,
+      "labelColor": "#9aa3ad",
+      "labelFont": "Segoe UI, sans-serif",
+      "labelFontSize": 10,
+      "offset": 0
+    }
+  ],
+  "marks": [
+    {
+      "type": "rect",
+      "description": "LOB band background",
+      "from": {
+        "data": "visibleRows"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "value": 0
+          },
+          "x2": {
+            "signal": "width"
+          },
+          "y": {
+            "signal": "scale('y', datum.yIndex) - bandwidth('y')*0.18"
+          },
+          "height": {
+            "signal": "bandwidth('y') + bandwidth('y')*0.36"
+          },
+          "fill": {
+            "signal": "scale('lobColor', datum.lob)"
+          },
+          "opacity": {
+            "signal": "datum.level==0 ? 0.10 : 0"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "description": "Today line",
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "x",
+            "signal": "today"
+          },
+          "y": {
+            "value": 0
+          },
+          "y2": {
+            "signal": "height"
+          },
+          "stroke": {
+            "value": "#e45757"
+          },
+          "strokeWidth": {
+            "value": 1
+          },
+          "strokeDash": {
+            "value": [
+              3,
+              3
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "description": "Grid/timeline divider",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "gridWidth - 4"
+          },
+          "y": {
+            "value": 0
+          },
+          "y2": {
+            "signal": "height"
+          },
+          "stroke": {
+            "value": "#e5e9ef"
+          },
+          "strokeWidth": {
+            "value": 1
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "description": "Timeline bars (per-LOB colour; parents slim, controls faint track)",
+      "from": {
+        "data": "visibleRows"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "scale('x', datum.bStart)"
+          },
+          "x2": {
+            "signal": "scale('x', datum.bEnd)"
+          },
+          "y": {
+            "signal": "scale('y', datum.yIndex) + (datum.level<2 ? (bandwidth('y')/2 - 4) : 0)"
+          },
+          "height": {
+            "signal": "datum.level<2 ? 8 : bandwidth('y')"
+          },
+          "cornerRadius": {
+            "value": 2
+          },
+          "fill": {
+            "signal": "scale('lobColor', datum.lob)"
+          },
+          "opacity": {
+            "signal": "datum.level==0 ? 1 : datum.level==1 ? 0.7 : 0.20"
+          },
+          "stroke": {
+            "signal": "datum.statusCode=='I' ? '#d12f2f' : null"
+          },
+          "strokeWidth": {
+            "signal": "datum.statusCode=='I' ? 1.5 : 0"
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "description": "Overdue slip tail: red bar from planned end to today (controls past due, <100%)",
+      "from": {
+        "data": "visibleRows"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "scale('x', datum.bEnd)"
+          },
+          "x2": {
+            "signal": "scale('x', today)"
+          },
+          "y": {
+            "signal": "scale('y', datum.yIndex) + bandwidth('y')/2 - 1.5"
+          },
+          "height": {
+            "value": 3
+          },
+          "fill": {
+            "value": "#d12f2f"
+          },
+          "opacity": {
+            "signal": "(datum.level==2 && datum.statusCode=='I') ? 1 : 0"
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "description": "Timeline progress fill (controls, full LOB colour)",
+      "from": {
+        "data": "visibleRows"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "scale('x', datum.bStart)"
+          },
+          "x2": {
+            "signal": "scale('x', datum.progEnd)"
+          },
+          "y": {
+            "signal": "scale('y', datum.yIndex)"
+          },
+          "height": {
+            "signal": "bandwidth('y')"
+          },
+          "cornerRadius": {
+            "value": 2
+          },
+          "fill": {
+            "signal": "scale('lobColor', datum.lob)"
+          },
+          "opacity": {
+            "signal": "datum.level==2 ? 1 : 0"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "description": "Bar end label (program/lob name on timeline)",
+      "from": {
+        "data": "visibleRows"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "scale('x', datum.bEnd) + 6"
+          },
+          "y": {
+            "signal": "scale('y', datum.yIndex) + bandwidth('y')/2"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "text": {
+            "signal": "datum.level<2 ? datum.label : ''"
+          },
+          "fontSize": {
+            "value": 10
+          },
+          "font": {
+            "value": "Segoe UI, sans-serif"
+          },
+          "fill": {
+            "value": "#8a939d"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "description": "Disclosure triangle",
+      "name": "disc",
+      "from": {
+        "data": "visibleRows"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "14 + datum.level*16"
+          },
+          "y": {
+            "signal": "scale('y', datum.yIndex) + bandwidth('y')/2"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "text": {
+            "signal": "datum.hasChildren ? (datum.collapsed ? '►' : '▼') : ''"
+          },
+          "fontSize": {
+            "value": 8
+          },
+          "fill": {
+            "value": "#6b7480"
+          },
+          "cursor": {
+            "value": "pointer"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "description": "Row label (name)",
+      "name": "rowLabel",
+      "from": {
+        "data": "visibleRows"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "26 + datum.level*16"
+          },
+          "y": {
+            "signal": "scale('y', datum.yIndex) + bandwidth('y')/2"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "left"
+          },
+          "text": {
+            "field": "label"
+          },
+          "font": {
+            "value": "Segoe UI, sans-serif"
+          },
+          "fontSize": {
+            "signal": "datum.level==0 ? 12 : 11"
+          },
+          "fontWeight": {
+            "signal": "datum.level==0 ? 'bold' : (datum.level==1 ? 600 : 'normal')"
+          },
+          "fill": {
+            "signal": "datum.statusCode=='I' ? '#c62828' : (datum.level==2 ? '#444' : '#1f2d3d')"
+          },
+          "cursor": {
+            "signal": "datum.hasChildren ? 'pointer' : 'default'"
+          },
+          "limit": {
+            "value": 165
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "description": "Start date column",
+      "from": {
+        "data": "visibleRows"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "value": 210
+          },
+          "y": {
+            "signal": "scale('y', datum.yIndex) + bandwidth('y')/2"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "left"
+          },
+          "text": {
+            "signal": "timeFormat(datum.bStart, '%d/%m/%y')"
+          },
+          "font": {
+            "value": "Segoe UI, sans-serif"
+          },
+          "fontSize": {
+            "value": 10
+          },
+          "fill": {
+            "value": "#6b7480"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "description": "End date column",
+      "from": {
+        "data": "visibleRows"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "value": 264
+          },
+          "y": {
+            "signal": "scale('y', datum.yIndex) + bandwidth('y')/2"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "left"
+          },
+          "text": {
+            "signal": "timeFormat(datum.labelEnd, '%d/%m/%y')"
+          },
+          "font": {
+            "value": "Segoe UI, sans-serif"
+          },
+          "fontSize": {
+            "value": 10
+          },
+          "fill": {
+            "value": "#6b7480"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "description": "Days column (duration in days)",
+      "from": {
+        "data": "visibleRows"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "value": 326
+          },
+          "y": {
+            "signal": "scale('y', datum.yIndex) + bandwidth('y')/2"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "right"
+          },
+          "text": {
+            "signal": "datum.days + 'd'"
+          },
+          "font": {
+            "value": "Segoe UI, sans-serif"
+          },
+          "fontSize": {
+            "value": 10
+          },
+          "fill": {
+            "value": "#6b7480"
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "description": "Status chip background",
+      "from": {
+        "data": "visibleRows"
+      },
+      "encode": {
+        "update": {
+          "xc": {
+            "value": 352
+          },
+          "y": {
+            "signal": "scale('y', datum.yIndex) + bandwidth('y')/2 - 8"
+          },
+          "width": {
+            "value": 18
+          },
+          "height": {
+            "value": 16
+          },
+          "cornerRadius": {
+            "value": 8
+          },
+          "fill": {
+            "signal": "datum.statusCode=='C' ? '#cdebd4' : datum.statusCode=='P' ? '#d8e9f8' : datum.statusCode=='I' ? '#f8d2d2' : '#eceff1'"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "description": "Status chip letter (U/P/C)",
+      "from": {
+        "data": "visibleRows"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "value": 352
+          },
+          "y": {
+            "signal": "scale('y', datum.yIndex) + bandwidth('y')/2"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "text": {
+            "field": "statusCode"
+          },
+          "font": {
+            "value": "Segoe UI, sans-serif"
+          },
+          "fontSize": {
+            "value": 10
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "fill": {
+            "signal": "datum.statusCode=='C' ? '#2e7d32' : datum.statusCode=='P' ? '#1565c0' : datum.statusCode=='I' ? '#c62828' : '#90a4ae'"
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "description": "Progress bar track",
+      "from": {
+        "data": "visibleRows"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "value": 376
+          },
+          "width": {
+            "value": 62
+          },
+          "y": {
+            "signal": "scale('y', datum.yIndex) + bandwidth('y')/2 - 5"
+          },
+          "height": {
+            "value": 10
+          },
+          "cornerRadius": {
+            "value": 5
+          },
+          "fill": {
+            "value": "#eef1f5"
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "description": "Progress bar fill (per-LOB colour)",
+      "from": {
+        "data": "visibleRows"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "value": 376
+          },
+          "width": {
+            "signal": "62 * datum.comp / 100"
+          },
+          "y": {
+            "signal": "scale('y', datum.yIndex) + bandwidth('y')/2 - 5"
+          },
+          "height": {
+            "value": 10
+          },
+          "cornerRadius": {
+            "value": 5
+          },
+          "fill": {
+            "signal": "scale('lobColor', datum.lob)"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "description": "Progress % label",
+      "from": {
+        "data": "visibleRows"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "value": 407
+          },
+          "y": {
+            "signal": "scale('y', datum.yIndex) + bandwidth('y')/2"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "text": {
+            "signal": "datum.comp + '%'"
+          },
+          "font": {
+            "value": "Segoe UI, sans-serif"
+          },
+          "fontSize": {
+            "value": 9
+          },
+          "fontWeight": {
+            "signal": "datum.comp>=50 ? 'bold' : 'normal'"
+          },
+          "fill": {
+            "signal": "datum.comp>=55 ? 'white' : '#525b66'"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "description": "Column headers",
+      "from": {
+        "data": "gridHeaders"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "field": "x"
+          },
+          "y": {
+            "value": -16
+          },
+          "align": {
+            "field": "al"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "text": {
+            "field": "t"
+          },
+          "font": {
+            "value": "Segoe UI, sans-serif"
+          },
+          "fontSize": {
+            "value": 10
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "fill": {
+            "value": "#9aa3ad"
+          }
+        }
+      }
+    }
+  ]
+}
